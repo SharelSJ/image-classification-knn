@@ -1,0 +1,20 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Private dataset
+data/raw/
+
+# Credentials
+.env
+
+# macOS
+.DS_Store
+
