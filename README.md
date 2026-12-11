@@ -63,6 +63,26 @@ The preferred neighborhood size increased from k = 1 to k = 8–9 under group-aw
 
 ![More results](results/figures/04_nearest_neighbors.webp)
 
+## Project Architecture
+```mermaid
+flowchart TD
+    A["data/raw/<br/>60 images"] --> B["dataset.py<br/>Load and preprocess"]
+    B --> C["X, y<br/>Features and labels"]
+    C --> D["knn.py<br/>Compute predictions"]
+    D --> E["evaluate.py<br/>Measure performance"]
+    E --> F["results/"]
+
+    N["notebooks/<br/>Inspect and experiment"] -.- B
+    N -.- D
+    N -.- E
+
+    T["tests/<br/>Verify correctness"] -.- D
+    T -.- E
+
+    class B,D,E blue
+    class T green
+```
+
 ## Usage
 
 ```bash
