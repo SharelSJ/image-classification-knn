@@ -19,7 +19,22 @@ A vectorized k-nearest neighbors (kNN) classifier implemented from scratch in Nu
 
 ## Method
 
-Images are resized, normalized and flattened into feature vectors.
+Images are resized, normalized and flattened into feature vectors. 
+
+kNN classifies each query by comparing it against stored training observations.
+
+```mermaid
+flowchart LR
+    A(Query) --> C(Distances)
+    B(Training data) --> C
+    C --> D(Rank)
+    D --> E(Vote)
+
+    classDef default fill:#EAF0F5,stroke:#8199AE,stroke-width:1.5px,color:#202020
+    classDef data fill:#F1F2F5,stroke:#929BAA,color:#202020
+    class A,B data
+    linkStyle default stroke:#888888,stroke-width:1.5px
+```
 
 1. **Store** training observations and labels.
 2. **Compute** pairwise L1 or L2 distances.
