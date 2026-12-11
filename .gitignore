@@ -18,3 +18,4 @@ data/raw/
 # macOS
 .DS_Store
 
+data/metadata.csv

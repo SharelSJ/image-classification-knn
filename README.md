@@ -1,82 +1,75 @@
 # Architectural Scene Classification Using kNN
 
-*Pixels to Worlds · Project 01*
+*Pixels to Worlds · 01*
 
-## Objective
+**How does image representation affect architectural scene classification?**
 
-Implement a k-nearest neighbors (kNN) classifier from scratch using NumPy.
-
-Investigate how image representation affects architectural scene classification using pixel-space similarity.
+A vectorized k-nearest neighbors (kNN) classifier implemented from scratch in NumPy, using 60 of my own architectural renderings.
 
 ## Dataset
 
-55 architectural renderings across three classes: interior, exterior and aerial.
+| Class | Images |
+|---|---:|
+| Interior | 14 |
+| Exterior | 32 |
+| Aerial | 14 |
+| **Total** | **60** |
 
-See [Dataset Documentation](data/README.md) for class definitions, annotation rules and dataset splits.
-
-## Image Representation
-
-Convert each image into a normalized RGB feature vector.
-
-| Property | Value |
-|---|---|
-| Initial resolution | 64 × 64 |
-| Color channels | 3 |
-| Pixel range | [0, 1] |
-| Feature dimensions | 12,288 |
-
-### Expected Tensor Shapes
-
-| Variable | Shape | Description |
-|---|---|---|
-| X | (55, 12288) | Image feature vectors |
-| y | (55,) | Ground-truth labels |
-| X_train | (33, 12288) | Training features |
-| X_val | (11, 12288) | Validation features |
-| X_test | (11, 12288) | Test features |
-
-Split dimensions are provisional.
+![Dataset](results/figures/01_dataset.webp)
 
 ## Method
 
-1. Load images and ground-truth labels.
-2. Resize, normalize and flatten images into feature vectors.
-3. Compute L1 or L2 distances between feature vectors.
-4. Select the k nearest training examples.
-5. Predict the class by majority vote.
-6. Compare predicted labels with ground-truth labels.
+Images are resized, normalized and flattened into feature vectors.
+
+1. **Store** training observations and labels.
+2. **Compute** pairwise L1 or L2 distances.
+3. **Sort** and select the k nearest neighbors.
+4. **Vote** to predict the scene class.
+
+Distance computation and majority voting are vectorized. L2 distance uses matrix multiplication to reduce intermediate memory allocation.
+
+## What the Classifier Sees
+
+![Pixel-space classification](results/figures/pixel_comparison_k3_query0.webp)
+
+The classifier compares pixel intensities, without explicit knowledge of geometry, perspective or spatial enclosure.
 
 ## Experiments
 
-| Variable | Configurations |
+| Variable | Search space |
 |---|---|
-| Image resolution | 16, 32, 64, 128 px |
-| Distance metric | L1, L2 |
-| Neighborhood size | k = 1, 3, 5, 7, 9 |
-| Color representation | RGB, grayscale |
-| Implementation | Two loops, one loop, vectorized |
+| Resolution | 16, 32, 64, 128 px |
+| Color | RGB, grayscale |
+| Distance | L1, L2 |
+| Neighborhood size | k |
 
-## Evaluation
+Two evaluation protocols compare image-level and project-level generalization.
 
-Measure classification accuracy, balanced accuracy and computation time.
-
-Use the validation set to select parameters. Use the test set for final evaluation.
-
-### Baselines
-
-| Baseline | Metric | Value |
-|---|---|---:|
-| Uniform random guessing | Expected accuracy | 33.3% |
-| Majority-class prediction | Full-dataset accuracy | 58.2% |
-| Majority-class prediction | Balanced accuracy | 33.3% |
+![Experimental performance](results/figures/05_accuracy_vs_k.webp)
 
 ## Results
 
-Pending implementation.
+| Evaluation | Accuracy | Balanced accuracy |
+|---|---:|---:|
+| Random baseline (expected) | 33.33% | 33.33% |
+| Stratified split | 66.67% | 66.67% |
+| Group-aware split | 65.00% | 71.30% |
 
-## Limitations
+Both test evaluations use 16 × 16 RGB, L2 distance and k = 1, selected during the initial image-level experiment.
 
-- Small sample size.
-- Uneven class distribution.
-- Correlation between related architectural views.
-- Sensitivity of pixel-space distances to viewpoint, lighting and composition.
+The preferred neighborhood size increased from k = 1 to k = 8–9 under group-aware validation.
+
+**Key observation:** Numerical similarity does not necessarily correspond to semantic similarity. The results are exploratory, limited by dataset size, class imbalance and single-split evaluation. The revised group-aware evaluation was conducted after the initial test results were observed.
+
+## Usage
+
+```bash
+pip install -r requirements.txt
+python -m pytest
+```
+
+The source code, numerical tests, experimental results and notebooks are provided. The original architectural dataset and metadata remain private.
+
+## Pixels to Worlds
+
+An independent study of how machines learn representations of the physical world.
