@@ -10,7 +10,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Private dataset
-data/raw/
+data/raw
 
 # Credentials
 .env
