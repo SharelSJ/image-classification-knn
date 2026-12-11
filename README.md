@@ -59,7 +59,9 @@ Both test evaluations use 16 × 16 RGB, L2 distance and k = 1, selected during t
 
 The preferred neighborhood size increased from k = 1 to k = 8–9 under group-aware validation.
 
-**Key observation:** Numerical similarity does not necessarily correspond to semantic similarity. The results are exploratory, limited by dataset size, class imbalance and single-split evaluation. The revised group-aware evaluation was conducted after the initial test results were observed.
+**Key observation:** Numerical similarity does not necessarily correspond to semantic similarity. The results are exploratory, limited by dataset size, class imbalance and single-split evaluation. 
+
+![More results](results/figures/04_nearest_neighbors.webp)
 
 ## Usage
 

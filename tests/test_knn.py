@@ -21,7 +21,6 @@ def make_classifier():
 
 def test_l1_distance():
     knn = make_classifier()
-
     X = np.array([[0., 0.]])
 
     expected = [[0., 7., 14.]]
@@ -34,7 +33,6 @@ def test_l1_distance():
 
 def test_l2_distance():
     knn = make_classifier()
-
     X = np.array([[0., 0.]])
 
     expected = [[0., 5., 10.]]
@@ -59,13 +57,32 @@ def test_prediction():
     )
 
 
-def test_evaluation():
+def test_majority_vote():
+    knn = KNearestNeighbor()
+
+    X = np.array([[0.], [1.], [2.]])
+    y = np.array([0, 1, 1])
+
+    knn.train(X, y)
+
+    np.testing.assert_array_equal(
+        knn.predict(np.array([[0.]]), k=3),
+        [1]
+    )
+
+
+def test_accuracy():
     y_true = np.array([0, 1, 1, 2])
     y_pred = np.array([1, 1, 1, 1])
 
     assert np.isclose(
         evaluate.accuracy(y_true, y_pred), 0.5
     )
+
+
+def test_balanced_accuracy():
+    y_true = np.array([0, 1, 1, 2])
+    y_pred = np.array([1, 1, 1, 1])
 
     assert np.isclose(
         evaluate.balanced_accuracy(y_true, y_pred), 1/3
